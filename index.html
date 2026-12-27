@@ -48,7 +48,7 @@
 <script>
 const stops=[
  {n:1,time:"4:45 PM",name:"Foxhole Cocktail Den",desc:"Cocktails + arcade to kick things off.",addr:"605 Main St",phone:"360-718-2118",web:"https://www.foxholecocktailden.com/",note:"No cover posted",lat:45.62596,lon:-122.67134},
- {n:2,time:"6:00 PM",name:"La Fiesta on Main",desc:"Dinner — Mexican + margaritas.",addr:"800 Main St",phone:"360-258-0858",web:"https://lafiestaonmain.com/",note:"Reservation for 6 at 6 PM",badge:"Booked",lat:45.62740,lon:-122.67187},
+ {n:2,time:"6:00 PM",name:"La Fiesta on Main",desc:"Dinner — Mexican + margaritas.",addr:"800 Main St",phone:"360-258-0858",web:"https://lafiestaonmain.com/",note:"<strong>Reservation for 6 at 6 PM</strong>",badge:"Booked",lat:45.62740,lon:-122.67187},
  {n:3,time:"7:15 PM",name:"Brothers Cascadia Evergreen Pub",desc:"Craft beer round.",addr:"108 W Evergreen Blvd",phone:"360-726-6914",web:"https://brotherscascadiabrewing.com/",note:"No cover posted · normally till 10 PM",lat:45.62911,lon:-122.67224},
  {n:4,time:"8:00 PM",name:"Wahi Hana Tiki Bar",desc:"Tiki drinks.",addr:"1819 Main St",phone:"360-360-4656",web:"https://wahihana.com/",note:"No cover · open till 12:30 AM",badge:"Confirmed",lat:45.63515,lon:-122.67087},
  {n:5,time:"8:45 PM",name:"Shanahan's + The Infirmary",desc:"Pub & whiskey, connected by a shared patio.",addr:"209 W McLoughlin Blvd / 1708 Washington St",phone:"360-735-1440",web:"https://www.shanahanspubvancouver.com/",note:"No cover posted · Infirmary: 360-768-5937",lat:45.63460,lon:-122.67305},
@@ -57,7 +57,7 @@ const stops=[
  {n:8,time:"11:00 PM",name:"The Choice",desc:"Stay at Silver Ball for the pinball midnight toast — or head to Brickhouse for the balloon drop.",addr:"Brickhouse: 109 W 15th St",phone:"360-695-3686",web:"https://vancouverbrickhouse.com/",note:"Brickhouse $10 cover, doors 8 PM",badge:"Decide on the night",warn:true,lat:45.63233,lon:-122.67189},
  {n:9,time:"12:30 AM",name:"Six Shooter",desc:"Nightcap.",addr:"611 Main St",phone:"360-326-3574",web:"https://sixshooterbar.com/",note:"No cover posted · open till 2 AM",lat:45.62614,lon:-122.67133}
 ];
-const map=L.map('map',{scrollWheelZoom:false});
+const map=L.map('map');
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
 const bounds=[];
 stops.forEach(s=>{
@@ -76,7 +76,7 @@ document.getElementById('cards').innerHTML=stops.map(s=>`
   <div class="links">
     <a href="tel:+1${s.phone.replace(/-/g,'')}">📞 ${s.phone}</a>
     <a href="${s.web}" target="_blank" rel="noopener">🌐 Website</a>
-    <a href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lon}#map=18/${s.lat}/${s.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
   </div>
  </article>`).join('');
 </script>
