@@ -76,7 +76,7 @@ document.getElementById('cards').innerHTML=stops.map(s=>`
   <div class="links">
     <a href="tel:+1${s.phone.replace(/-/g,'')}">📞 ${s.phone}</a>
     <a href="${s.web}" target="_blank" rel="noopener">🌐 Website</a>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
+    <a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
   </div>
  </article>`).join('');
 </script>
