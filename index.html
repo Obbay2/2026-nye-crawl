@@ -15,6 +15,11 @@
   main{max-width:1100px;margin:0 auto;padding:16px}
   #map{height:min(70vh,560px);border-radius:14px;margin:12px 0 8px;z-index:0}
   .mapnote{color:var(--muted);font-size:.9em;text-align:center;margin:0 0 20px}
+  .meetup{background:linear-gradient(135deg,#3a2a08,#18205c);border:2px solid var(--gold);border-radius:14px;padding:18px;margin:16px 0 8px;text-align:center}
+  .meetup h2{color:var(--gold);margin:0 0 6px;font-size:clamp(22px,4vw,30px)}
+  .meetup p{margin:4px 0}
+  .meetup .addr{font-size:1.12em;font-weight:700}
+  .meetup a{display:inline-block;color:#1b2a5e;background:var(--gold);font-weight:700;text-decoration:none;border-radius:999px;padding:8px 18px;margin-top:10px}
   .pin{background:#1b2a5e;color:#fff;border:2px solid #fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;box-shadow:0 1px 5px rgba(0,0,0,.5)}
   .pin.choice{background:var(--gold);color:#1b2a5e}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
@@ -36,9 +41,15 @@
 <header>
   <h1>🎉 NYE Bar Crawl</h1>
   <p class="sub">Thursday, Dec 31, 2026 · Downtown Vancouver, WA · 9 stops · Happy 30th!</p>
-  <p class="sub">Walk everywhere · water at every bar · ~2.6 miles total</p>
+  <p class="sub">Meet at 4 PM · Uber downtown · then walk the crawl · water at every bar</p>
 </header>
 <main>
+  <section class="meetup">
+    <h2>🚕 Meet at 4:00 PM</h2>
+    <p class="addr">115 NW 41st St<br>Vancouver, WA 98660</p>
+    <p>Then we'll Uber to the first stop, Foxhole Cocktail Den.</p>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=115+NW+41st+St%2C+Vancouver%2C+WA+98660" target="_blank" rel="noopener">🗺️ Directions to meetup</a>
+  </section>
   <div id="map" aria-label="Interactive map of the nine stops"></div>
   <p class="mapnote">Tap a numbered pin for details. Pinch/scroll to zoom.</p>
   <section class="grid" id="cards"></section>
