@@ -35,6 +35,11 @@
   .badge.warn{background:#5c3a12;color:#ffd9a0}
   footer{color:#8a92c4;font-size:.85em;text-align:center;padding:24px 16px 36px}
   @media (max-width:600px){#map{height:62vh}main{padding:12px}}
+  #nextModal{display:none;position:fixed;inset:0;background:rgba(5,8,32,.78);z-index:1000;align-items:center;justify-content:center;padding:20px}
+  #nextModal .box{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:24px;max-width:420px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  #nextModal h2{color:var(--gold);margin:0 0 8px;font-size:1.5em}
+  #nextModal p{margin:6px 0}
+  #nextModal button{background:var(--gold);color:#1b2a5e;border:0;border-radius:999px;padding:10px 26px;font-weight:700;font-size:1em;margin-top:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -93,6 +98,36 @@ document.getElementById('cards').innerHTML=stops.map(s=>`
     <a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">🗺️ Directions</a>
   </div>
  </article>`).join('');
+
+// 15-minute heads-up modal for the next stop (times are local, Dec 31 2026 / Jan 1 2027)
+(function(){
+  const schedule=[
+    {at:"2026-12-31T16:00:00",label:"Meetup — 115 NW 41st St"},
+    ...stops.map(s=>({at:(s.time.includes("12:30 AM")?"2027-01-01T00:30:00":null),label:s.name,time:s.time}))
+  ];
+  // Fill in each stop's date/time from its display time
+  const times={"4:45 PM":"2026-12-31T16:45:00","6:00 PM":"2026-12-31T18:00:00","7:15 PM":"2026-12-31T19:15:00","8:00 PM":"2026-12-31T20:00:00","8:45 PM":"2026-12-31T20:45:00","9:30 PM":"2026-12-31T21:30:00","10:15 PM":"2026-12-31T22:15:00","11:00 PM":"2026-12-31T23:00:00","12:30 AM":"2027-01-01T00:30:00"};
+  schedule.forEach(e=>{ if(!e.at) e.at=times[e.time]; e.when=new Date(e.at).getTime(); });
+  const shown=new Set(JSON.parse(localStorage.getItem("nyeShown")||"[]"));
+  const modal=document.getElementById("nextModal");
+  document.getElementById("nextClose").onclick=()=>{modal.style.display="none";};
+  function check(){
+    const now=Date.now();
+    for(const e of schedule){
+      const mins=(e.when-now)/60000;
+      if(mins<=15 && mins>-5 && !shown.has(e.at)){
+        shown.add(e.at); localStorage.setItem("nyeShown",JSON.stringify([...shown]));
+        document.getElementById("nextTitle").textContent="⏰ 15 minutes to "+e.label;
+        document.getElementById("nextBody").textContent=(e.time?e.time+" — ":"")+"Time to wrap up and head to the next stop.";
+        modal.style.display="flex";
+        if(navigator.vibrate) navigator.vibrate([200,100,200]);
+        break;
+      }
+    }
+  }
+  check(); setInterval(check,30000);
+})();
 </script>
+<div id="nextModal" role="dialog" aria-modal="true"><div class="box"><h2 id="nextTitle"></h2><p id="nextBody"></p><button id="nextClose">Got it</button></div></div>
 </body>
 </html>
