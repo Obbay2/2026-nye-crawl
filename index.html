@@ -72,10 +72,8 @@ const stops=[
  {n:4,time:"8:00 PM",name:"Wahi Hana Tiki Bar",desc:"Tiki drinks.",addr:"1819 Main St",phone:"360-360-4656",web:"https://wahihana.com/",note:"No cover · open till 12:30 AM · <strong>11 PM reservation held as backup only</strong>",badge:"Confirmed",lat:45.63515,lon:-122.67087},
  {n:5,time:"8:45 PM",name:"Shanahan's Pub & Grill",desc:"Pub round.",addr:"209 W McLoughlin Blvd",phone:"360-735-1440",web:"https://www.shanahanspubvancouver.com/",note:"No cover posted",lat:45.63460,lon:-122.67305},
  {n:6,time:"9:15 PM",name:"The Infirmary",desc:"Whiskey bar next door, shared patio.",addr:"1708 Washington St",phone:"360-768-5937",web:"https://www.shanahanspubvancouver.com/whiskey-infirmary",note:"No cover posted",lat:45.63459,lon:-122.67285},
- {n:7,time:"10:00 PM",name:"Tap Union Freehouse",desc:"Beer round.",addr:"1300 Washington St",phone:"360-726-6921",web:"https://tapunionfreehouse.com/",note:"No cover posted",lat:45.63126,lon:-122.67311},
- {n:8,time:"10:45 PM",name:"Silver Ball Social Club",desc:"Pinball tournament.",addr:"114 E Evergreen Blvd",phone:"360-503-0505",web:"https://silverballsocialclub.com/",note:"$12 unlimited play · NYE till 1 AM, DJ + toast",badge:"Confirmed",lat:45.62900,lon:-122.67088},
- {n:9,time:"11:00 PM",name:"The Choice",desc:"Midnight at Silver Ball for the pinball toast. Brickhouse line was out the door earlier — likely skipping it. Wahi Hana 11 PM reservation is the backup.",addr:"Brickhouse: 109 W 15th St",phone:"360-695-3686",web:"https://vancouverbrickhouse.com/",note:"Brickhouse $10 cover · line out the door earlier",badge:"Decide on the night",warn:true,lat:45.63233,lon:-122.67189},
- {n:10,time:"12:30 AM",name:"Six Shooter",desc:"Nightcap. No-cover alternatives still open: Tap Union (till 2 AM, no cover posted), Silver Ball (till 1 AM), Wahi Hana (till 12:30 AM, no cover).",addr:"611 Main St",phone:"360-326-3574",web:"https://sixshooterbar.com/",note:"$20 cover tonight · DJ · open till 2 AM",lat:45.62614,lon:-122.67133}
+ {n:7,time:"10:45 PM",name:"Elbow Room",desc:"Retro 70s cocktails — freezer-door martinis.",addr:"1800 Broadway St",phone:"360-694-3552",web:"https://www.elbowroom1970.com/",note:"Thu till midnight per official site",lat:45.63515,lon:-122.67055},
+ {n:8,time:"11:30 PM",name:"Tap Union Freehouse",desc:"Final stop — midnight here. Wahi Hana 11 PM reservation remains the backup.",addr:"1300 Washington St",phone:"360-726-6921",web:"https://tapunionfreehouse.com/",note:"No cover posted · open till 2 AM",lat:45.63126,lon:-122.67311}
 ];
 const map=L.map('map');
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
@@ -107,7 +105,7 @@ document.getElementById('cards').innerHTML=stops.map(s=>`
     ...stops.map(s=>({at:(s.time.includes("12:30 AM")?"2027-01-01T00:30:00":null),label:s.name,time:s.time}))
   ];
   // Fill in each stop's date/time from its display time
-  const times={"4:45 PM":"2026-12-31T16:45:00","6:00 PM":"2026-12-31T18:00:00","7:15 PM":"2026-12-31T19:15:00","8:00 PM":"2026-12-31T20:00:00","8:45 PM":"2026-12-31T20:45:00","9:15 PM":"2026-12-31T21:15:00","10:00 PM":"2026-12-31T22:00:00","10:45 PM":"2026-12-31T22:45:00","11:00 PM":"2026-12-31T23:00:00","12:30 AM":"2027-01-01T00:30:00"};
+  const times={"4:45 PM":"2026-12-31T16:45:00","6:00 PM":"2026-12-31T18:00:00","7:15 PM":"2026-12-31T19:15:00","8:00 PM":"2026-12-31T20:00:00","8:45 PM":"2026-12-31T20:45:00","9:15 PM":"2026-12-31T21:15:00","10:45 PM":"2026-12-31T22:45:00","11:30 PM":"2026-12-31T23:30:00","10:45 PM":"2026-12-31T22:45:00","11:00 PM":"2026-12-31T23:00:00","12:30 AM":"2027-01-01T00:30:00"};
   schedule.forEach(e=>{ if(!e.at) e.at=times[e.time]; e.when=new Date(e.at).getTime(); });
   const shown=new Set(JSON.parse(localStorage.getItem("nyeShown")||"[]"));
   const modal=document.getElementById("nextModal");
